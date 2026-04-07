@@ -1,0 +1,250 @@
+/*
+  Custom Properties for Tourism-vibe Palette
+  Ocean Blues and Nature Greens
+*/
+:root {
+  --primary-blue: #0077b6; /* Ocean Blue */
+  --light-blue: #90e0ef;   /* Sky Blue */
+  --dark-blue: #03045e;    /* Deep Ocean Blue */
+  --primary-green: #2a9d8f; /* Nature Green */
+  --light-green: #e9f5f3;  /* Soft Green Background */
+  --text-color: #333333;
+  --bg-color: #f8f9fa;
+  --error-color: #e63946;  /* Red for validation errors */
+  --card-bg: #ffffff;
+}
+
+/* Reset basic styles for consistency across browsers */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text-color);
+  background-color: var(--bg-color);
+  line-height: 1.6;
+}
+
+/* Header Styling with Gradient */
+header {
+  background: linear-gradient(135deg, var(--primary-blue), var(--primary-green));
+  color: white;
+  padding: 2.5rem 1rem;
+  text-align: center;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+  letter-spacing: 1px;
+}
+
+/* Main Container Constraint */
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+/* --- Booking Controls Section --- */
+.booking-controls {
+  background-color: var(--card-bg);
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  margin-bottom: 2rem;
+}
+
+.date-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.input-group {
+  flex: 1;
+  min-width: 250px;
+  display: flex;
+  flex-direction: column;
+}
+
+.input-group label {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--dark-blue);
+}
+
+.input-group input {
+  padding: 0.8rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 1rem;
+  color: var(--text-color);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.input-group input:focus {
+  border-color: var(--primary-blue);
+}
+
+/* Date Summary & Error text */
+.summary-section {
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.5rem;
+  background-color: var(--light-green);
+  border-radius: 6px;
+  border-left: 5px solid var(--primary-green);
+}
+
+#total-nights-summary {
+  font-weight: bold;
+  color: var(--dark-blue);
+  font-size: 1.1rem;
+}
+
+.error-text {
+  color: var(--error-color);
+  font-weight: bold;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Location Filter Buttons */
+.filter-group {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 0.6rem 1.5rem;
+  border: 2px solid var(--primary-blue);
+  background-color: transparent;
+  color: var(--primary-blue);
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+}
+
+.filter-btn:hover, .filter-btn.active {
+  background-color: var(--primary-blue);
+  color: white;
+  box-shadow: 0 2px 8px rgba(0, 119, 182, 0.4);
+}
+
+/* --- Hotel Grid Layout --- */
+.hotel-grid {
+  display: grid;
+  /* Responsive Grid: Cards min-width 300px, auto-fit space */
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+/* Individual Hotel Card styling */
+.hotel-card {
+  background-color: var(--card-bg);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.hotel-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+}
+
+.hotel-image {
+  height: 220px;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--light-blue), var(--light-green));
+}
+
+.hotel-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hotel-info {
+  padding: 1.5rem;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.hotel-name {
+  font-size: 1.35rem;
+  color: var(--dark-blue);
+  margin-bottom: 0.5rem;
+}
+
+.hotel-location {
+  color: #6b7280;
+  font-size: 0.95rem;
+  margin-bottom: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.hotel-price {
+  margin-top: auto;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--primary-green);
+}
+
+.price-unit {
+  font-size: 0.95rem;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.hotel-total-cost {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 2px solid var(--light-blue);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--primary-blue);
+}
+
+/* --- Media Queries for Mobile Responsiveness --- */
+/* Optimized for phones like Realme C55 */
+@media (max-width: 768px) {
+  header h1 {
+    font-size: 2rem;
+  }
+
+  .date-picker {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .input-group {
+    width: 100%;
+  }
+
+  .filter-group {
+    justify-content: center;
+  }
+
+  /* Grid adapts naturally, but ensure gaps are tighter on small screens */
+  .hotel-grid {
+    gap: 1.5rem;
+  }
+}

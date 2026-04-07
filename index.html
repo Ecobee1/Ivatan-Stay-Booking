@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ivatan Stay - Batanes Hotel Booking</title>
+  <!-- Link to external CSS file for styling -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header section for main branding -->
+  <header>
+    <h1>Ivatan Stay</h1>
+    <p>Experience the scenic beauty of Batanes</p>
+  </header>
+
+  <!-- Main content area -->
+  <main>
+    <!-- Booking controls including date picker and location filters -->
+    <section class="booking-controls">
+      <div class="date-picker">
+        <div class="input-group">
+          <label for="checkin">Check-in Date:</label>
+          <input type="date" id="checkin">
+        </div>
+        <div class="input-group">
+          <label for="checkout">Check-out Date:</label>
+          <input type="date" id="checkout">
+        </div>
+      </div>
+
+      <!-- Summary section for dynamic stay duration -->
+      <div class="summary-section">
+        <!-- Live update text for total nights -->
+        <p id="total-nights-summary">Select dates to calculate your stay.</p>
+        <!-- Error message hidden by default, shown for invalid dates -->
+        <p id="date-error" class="error-text hidden">
+          Error: Check-out date cannot be earlier than or same as Check-in date.
+        </p>
+      </div>
+
+      <!-- Location filters to dynamically update grid -->
+      <div class="filter-group">
+        <button class="filter-btn active" data-location="All">
+          All Locations
+        </button>
+        <button class="filter-btn" data-location="Basco">Basco</button>
+        <button class="filter-btn" data-location="Mahatao">Mahatao</button>
+      </div>
+    </section>
+
+    <!-- Grid to display hotel cards, content injected via JavaScript -->
+    <section class="hotel-grid" id="hotel-grid">
+      <!-- Dynamic Hotel Cards Will Be Injected Here -->
+    </section>
+  </main>
+
+  <!-- Link to external JavaScript file for application logic -->
+  <script src="script.js"></script>
+</body>
+</html>
